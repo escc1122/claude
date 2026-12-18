@@ -30,8 +30,17 @@
 ## 結構
 
 - `skills/principles`：寫與審共用的工程原則。其他檔案用條目標題引用，不用編號，也不重複抄內容。
-- `skills/review-mr`：review 流程與 review 專屬姿態。改它的核心原則或流程前，照它「文件維護」段的評估六問。
-- `skills/code`：寫程式流程，可手動叫用，要寫或改程式時模型也會自己觸發。
+- `skills/review-mr`：review 流程與 review 專屬姿態。`SKILL.md` 是入口（核心原則、回應格式、Phase 4），`requirements.md`／`design.md`／`code-review.md`／`publish.md` 是各階段，`scripts/` 放打 GitLab API 的腳本。
+- 改任何 skill 的原則或流程前，過 `skills/reflect/SKILL.md` 的「評估六問」。
+- `skills/code`：寫程式流程，可手動叫用，要寫或改程式時模型也會自己觸發。`SKILL.md` 是入口（需求、判斷類型、共用收尾），`feature.md`／`bugfix.md`／`refactor.md` 是各類型的流程，共用內容只放入口。
 - `skills/reflect`：回頭整理教訓，plugin 文件只提案不改，只能手動叫用。
 - `rules/communication.md` + `hooks/hooks.json`：溝通規則，每個 session 自動載入。
 - `backup/`：大改前的舊版，plugin 不載入。
+
+## plugin 與專案 memory 的分工
+
+- plugin（各專案共用）放 review 流程、review 專屬姿態、寫與審共用的工程原則；principles 和 review-mr 不重複寫，用條目標題引用。兩邊都可以放任何專案都認得的通用例子（例如「已統一用驗證框架，卻手寫型別檢查」）。
+- 各專案 memory 放該 repo 的具體案例（實際 MR、檔案、欄位），每條標注它校準哪條原則。通用原則不在 memory 複製。
+- 判斷例子放哪：別的專案看得懂嗎？看得懂放 plugin，只有這個 repo 懂放 memory。
+- 改名原則時只同步當前專案的 memory，其他專案的標籤可能失聯，這是已知取捨。所以 memory 的案例要能自己讀懂，原則名標籤只當參考。
+

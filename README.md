@@ -25,7 +25,7 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 
 ## 內容
 
-- `/alma:code <任務>`：寫程式，需求 → 設計 → 實作 → 驗證。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。
+- `/alma:code <任務>`：寫程式。先判斷是新功能、修 bug 還是重構，再照對應流程做（`skills/code/feature.md`、`bugfix.md`、`refactor.md`）。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。
 - `/alma:review-mr <MR 編號>`：review 一張 GitLab MR，從需求推、先討論設計再看 bug。
 - `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
 - `alma:principles`：code 和 review-mr 共用的工程原則。這兩個指令開始時都會先載入它，review-mr 只放 review 專屬的部分。
@@ -35,7 +35,7 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 ## 成本
 
 - 每個 session 固定多佔約 130 token（指令與 skill 的說明）加上溝通規則約 800 字。
-- 叫用時才載入的部分：review-mr 約 9.8k token、principles 約 2.5k、reflect 約 1.4k、code 約 0.7k。reflect 另外會讀 memory，建議交給子代理跑。
+- 叫用時才載入的部分（依檔案大小估算）：review-mr 入口約 3.5k token，各階段檔進到該階段才讀（Phase 1～3 合計約 4.8k、發布約 1.5k）；principles 約 3.5k；reflect 約 2k；code 入口約 1.2k，再加一個流程檔。reflect 另外會讀 memory，建議交給子代理跑。
 
 ## 設定
 
@@ -52,7 +52,7 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 }
 ```
 
-也可以用 shell 的 `export`。發 comment 的 token 從 `git credential fill` 取，取不到再讀 `GITLAB_TOKEN`。兩個環境變數都沒設時，它會去查 Claude Code 替這個專案記的 auto-memory（`MEMORY.md`），再沒有就直接問你。
+也可以用 shell 的 `export`。查 MR 和發 comment 都用 `skills/review-mr/scripts/` 的腳本，token 從 `git credential fill` 取，取不到再讀 `GITLAB_TOKEN`。兩個環境變數都沒設時，它會去查 Claude Code 替這個專案記的 auto-memory（`MEMORY.md`），再沒有就直接問你。
 
 ### 溝通規則
 

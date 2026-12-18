@@ -13,12 +13,22 @@ disable-model-invocation: true
 
 讀的量大，建議交給一個子代理讀素材、歸類，主 session 只收結論。
 
+進到這一步時，把清單複製進回覆，做完一項勾一項。
+
+```
+- [ ] 讀素材：memory 教訓、feedback、plugin 文件
+- [ ] 把教訓歸成同一種毛病，記次數與出處
+- [ ] 對照文件分類，提案新增的附評估六問
+- [ ] 列出過時內容與重複
+- [ ] 照溝通規則輸出；plugin 文件只提案不改
+```
+
 ## 1. 讀素材
 
 1. **memory 位置**：以這個 session 開頭載入的 `MEMORY.md` 所在目錄為準。
 2. **教訓**：用 grep 抽段落，不整檔讀：`grep -n -E '教訓|被 drop|待回饋|尚未動'`，再讀命中處前後幾行。另外讀所有 `type: feedback` 的檔案。
 3. **plugin 文件**（比對用）：
-   - `${CLAUDE_PLUGIN_ROOT}/skills/review-mr/SKILL.md`
+   - `${CLAUDE_PLUGIN_ROOT}/skills/review-mr/` 底下的 `SKILL.md` 與各階段檔（`requirements.md`、`design.md`、`code-review.md`、`publish.md`）
    - `${CLAUDE_PLUGIN_ROOT}/skills/principles/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/skills/code/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/rules/communication.md`
@@ -38,7 +48,7 @@ disable-model-invocation: true
 - **反覆出現、但寫了也擋不住**：列出次數與試過的做法，不硬提新機制。先查 memory 有沒有「試過、不可行」的紀錄，有就照它。
 - **只出現一次、也沒標待回饋**：留在 memory，等再出現。
 
-每條「提案新增」都附上 review-mr「文件維護」段評估六問的答案（已涵蓋？放哪層？是不是可檢查的絆線？會不會跟別條打架？進文件還是 memory？值不值得版面？），使用者看到就能直接拍板。
+每條「提案新增」都附上下方「評估六問」的答案，使用者看到就能直接拍板。
 
 另外列出：
 
@@ -56,3 +66,16 @@ disable-model-invocation: true
 
 - **plugin 文件：只提案，不改。** 使用者決定要改的，回到 plugin 的原始 repo 改，不要改 `${CLAUDE_PLUGIN_ROOT}` 的安裝快取。結構性的改動推上去前要做多模型對抗分析。
 - **memory 的過時指向**：列出來，使用者確認後才改。
+
+## 評估六問
+
+改動 plugin 的原則或流程前都要過（改錯字、順措辭不算），逐項回答並講給使用者聽：
+
+1. 已被現有原則涵蓋了嗎？
+2. 放對層了嗎？寫與審共用的工程原則放 `alma:principles`；review 專屬的姿態或流程放 `alma:review-mr`，並指出是哪個 Phase；寫程式流程放 `alma:code`；維護 plugin 的規則放 plugin repo 的 `.claude/CLAUDE.md`。
+3. 要擋的是反射或當下會忘的毛病嗎？是的話寫成可檢查的具體絆線，別只放抽象原則。
+4. 會不會製造新的失敗模式（矯枉過正、跟別條打架）？
+5. 該進 plugin 還是專案 memory？
+6. 值不值得版面？
+
+評估要當真關卡：認為不該加就直說「不要加」，不是橡皮圖章。同一次討論連續改了好幾條時，結束前再整體看一次重疊與篇幅，能合併就合併。
