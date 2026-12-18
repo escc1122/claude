@@ -1,5 +1,7 @@
 ---
+name: review-mr
 description: "Review a GitLab MR"
+disable-model-invocation: true
 argument-hint: "<MR-number>"
 allowed-tools: ["Bash", "Glob", "Grep", "Read", "Agent", "Write", "Edit", "WebFetch", "Skill", "Artifact"]
 ---

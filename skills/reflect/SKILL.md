@@ -18,7 +18,7 @@ disable-model-invocation: true
 1. **memory 位置**：以這個 session 開頭載入的 `MEMORY.md` 所在目錄為準。
 2. **教訓**：用 grep 抽段落，不整檔讀：`grep -n -E '教訓|被 drop|待回饋|尚未動'`，再讀命中處前後幾行。另外讀所有 `type: feedback` 的檔案。
 3. **plugin 文件**（比對用）：
-   - `${CLAUDE_PLUGIN_ROOT}/commands/review-mr.md`
+   - `${CLAUDE_PLUGIN_ROOT}/skills/review-mr/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/skills/principles/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/skills/code/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/rules/communication.md`
