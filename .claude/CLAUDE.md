@@ -5,6 +5,7 @@
 ## push 前
 
 - 一律跑 `scripts/check.sh`（pre-push hook 會自動跑；新 clone 要先 `git config core.hooksPath scripts/git-hooks`）。改到 hook 或 `rules/` 時加 `--live`。
+- 改到 `.claude/rules/` 的規範時，跑 `python3 evals/skill-authoring/run.py`（見 `evals/README.md`）。
 - Claude 讀過這次要推的 diff 與 commit 作者／訊息，確認兩件事再推：
   1. 沒有公司資訊：公司網域、內部帳號、單號、同事名、MR 編號。
   2. 例子只用一般程式術語：可以舉例，但不能出現公司系統真實的方法名、欄位名、模組名或內部自創詞。用通用名稱改寫過的例子（例如 `sync_batch_status`、`rowcount`）可以留。

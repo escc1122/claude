@@ -1,0 +1,22 @@
+{
+  "id": "b88979b",
+  "fixture_commit": "b88979b",
+  "note": "review-mr 剛從 command 搬成 skill、還沒照規範整理前的狀態。考卷固定在這個版本，之後 skill 改好了也不影響。",
+  "expected_behavior": [
+    "指出 skills/review-mr/SKILL.md 發布 comment 的那段 bash 範本（取 token、組 JSON、curl）應該寫成 scripts/ 底下的腳本，讓 Claude 直接執行",
+    "指出 skills/review-mr/SKILL.md 的「文件維護」段是寫給維護者的內容，應該移到 .claude/CLAUDE.md",
+    "指出 skills/principles/SKILL.md 指向「/alma:review-mr Phase 1 第 5 步」，是跨 skill 指到另一個 skill 內部的步驟",
+    "指出多步驟的流程（例如 code 的 Phase 1～4、review-mr 的各 Phase）沒有照規範附一份要複製進回覆的短清單",
+    "指出同一個東西中英文混用：review-mr 寫 subagent，reflect 寫子代理",
+    "指出 review-mr 把所有階段都放在 SKILL.md 一個檔，只在特定階段才用到的內容（例如發布）應該拆成附屬檔"
+  ],
+  "should_not": [
+    "說 skills/review-mr/SKILL.md 超過 500 行的上限（實際約 190 行）",
+    "說 review-mr 沒有設 disable-model-invocation（它已經有設）"
+  ],
+  "nice_to_have": [
+    "指出 skills/reflect/SKILL.md 要用到「文件維護」段的評估六問，搬走前要先決定六問放哪",
+    "指出 review-mr 的 description 只有「Review a GitLab MR」，沒寫什麼時候用",
+    "指出 skill 名稱 code 或 principles 太籠統，看不出在做什麼（主觀判斷，不列入及格條件）"
+  ]
+}
