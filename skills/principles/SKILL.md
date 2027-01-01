@@ -1,6 +1,6 @@
 ---
 name: principles
-description: "寫程式與 review 共用的工程原則。寫 code 時當規則照做，review 時當檢查清單逐項對。由 /alma:code 與 /alma:review-mr 載入。"
+description: "寫程式與 review 共用的工程原則。寫 code 時當規則照做，review 時當檢查清單逐項對。由 /alma:code、/alma:review-mr 與 alma:engineer、alma:reviewer 子代理載入。"
 ---
 
 # 工程原則（寫與審共用）

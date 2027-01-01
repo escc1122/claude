@@ -25,10 +25,13 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 
 ## 內容
 
-- `/alma:code <任務>`：寫程式。先判斷是新功能、修 bug 還是重構，再照對應流程做（`skills/code/feature.md`、`bugfix.md`、`refactor.md`）。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。
+- `/alma:pm [主題]`：以專案管理者的立場釐清需求。只問、只記、指出衝突與風險，不改程式；需求確認後寫進專案的 `docs/requirements.md`，交給工程師子代理實作、review 人員審查，最多來回 2 輪，談不攏的攤給你拍板。只能手動叫用。
+- `/alma:code <任務>`：以接到需求的資深工程師身分寫程式。先判斷是新功能、修 bug 還是重構，再照對應流程做（`skills/code/feature.md`、`bugfix.md`、`refactor.md`），交付前給 review 人員審一次。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。直接叫它，代表你直接跟工程師合作。
+- `alma:engineer`（子代理，Sonnet）：只由 `/alma:pm` 交辦的工程師，預先載入 code 與 principles。不能跟你對話，要你確認的設計或對需求的質疑會停下來交回，由 pm 轉給你。
+- `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求驗收，用 principles 的「審」檢查 diff。
 - `/alma:review-mr <MR 編號>`：review 一張 GitLab MR，從需求推、先討論設計再看 bug。
 - `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
-- `alma:principles`：code 和 review-mr 共用的工程原則。這兩個指令開始時都會先載入它，review-mr 只放 review 專屬的部分。
+- `alma:principles`：code、review-mr 和兩個子代理共用的工程原則，review-mr 只放 review 專屬的部分。
 - 溝通規則（`rules/communication.md`）：每個 session 開始時由 hook 自動載入，新 session、`/clear`、壓縮後都會。
 - `backup/`：大改前的舊版 review-mr，plugin 不會載入。
 

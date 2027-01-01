@@ -17,8 +17,11 @@ fi
 
 echo "2. 元件載入"
 details=$(claude --plugin-dir "$PWD" plugin details alma 2>&1 || true)
-for skill in code principles reflect review-mr; do
+for skill in code pm principles reflect review-mr; do
   if echo "$details" | grep -q -E "Skills \([0-9]+\).*\b$skill\b"; then ok "skill $skill"; else bad "skill $skill 沒載入"; fi
+done
+for agent in engineer reviewer; do
+  if echo "$details" | grep -q -E "Agents \([0-9]+\).*\b$agent\b"; then ok "agent $agent"; else bad "agent $agent 沒載入"; fi
 done
 if echo "$details" | grep -q -E 'Hooks \([1-9]'; then ok "hook 已註冊"; else bad "hook 沒註冊"; fi
 
