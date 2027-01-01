@@ -30,17 +30,18 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 - `alma:handoff`：pm 和 sa 共用的交辦與 review 步驟：交給工程師子代理實作、review 人員審查，程式問題最多來回 2 輪，需求或設計的質疑和談不攏的攤給你拍板。不出現在 `/` 選單。
 - `/alma:code <任務>`：以接到需求的資深工程師身分寫程式。先判斷是新功能、修 bug 還是重構，再照對應流程做（`skills/code/feature.md`、`bugfix.md`、`refactor.md`），交付前給 review 人員審一次。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。直接叫它，代表你直接跟工程師合作。
 - `alma:engineer`（子代理，Sonnet）：只由 pm 或 sa 交辦的工程師，預先載入 code 與 principles。不能跟你對話，要你確認的設計或對需求的質疑會停下來交回，由交辦方轉給你。
-- `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求（與設計檔）驗收，用 principles 的「審」檢查 diff。
+- `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求（與設計檔）驗收，用 principles 與 testing 的「審」檢查 diff。
 - `/alma:review-mr <MR 編號>`：review 一張 GitLab MR，從需求推、先討論設計再看 bug。
 - `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
 - `alma:principles`：code、sa、review-mr 和兩個子代理共用的工程原則，review-mr 只放 review 專屬的部分。
+- `alma:testing`：寫測試與審測試的規則（測什麼、單元測試與外層測試怎麼分、註解怎麼寫）。code 的新功能與修 bug 流程在實作前載入（重構動到測試檔時才載入），review-mr 在 diff 有測試檔或改了行為卻沒附測試時載入，review 人員子代理預先載入。
 - 溝通規則（`rules/communication.md`）：每個 session 開始時由 hook 自動載入，新 session、`/clear`、壓縮後都會。
 - `backup/`：大改前的舊版 review-mr，plugin 不會載入。
 
 ## 成本
 
-- 每個 session 固定多佔約 130 token（指令與 skill 的說明）加上溝通規則約 800 字。
-- 叫用時才載入的部分（依檔案大小估算）：review-mr 入口約 3.5k token，各階段檔進到該階段才讀（Phase 1～3 合計約 4.8k、發布約 1.5k）；principles 約 3.5k；reflect 約 2k；code 入口約 1.7k，再加一個流程檔；pm 約 0.9k、sa 約 1k，兩者交辦時再載入 handoff 約 1.2k；兩個子代理各自預先載入 code、principles（依 `claude plugin details` 估算）。reflect 另外會讀 memory，建議交給子代理跑。
+- 每個 session 固定多佔約 1k token（依 `claude plugin details` 的 Always-on 估算，指令、skill 與子代理的說明；溝通規則由 hook 載入，details 標為不計，另約 800 字）。
+- 叫用時才載入的部分（依 `claude plugin details` 的 on-invoke 估算）：review-mr 約 3.8k token（入口檔；各階段檔進到該階段才讀，另計）；principles 約 3.3k；testing 約 1.3k；reflect 約 2.1k；code 約 1.8k；pm 約 0.9k、sa 約 1.1k，兩者交辦時再載入 handoff 約 1.1k；兩個子代理本身約 0.5k（reviewer）與 0.1k（engineer），engineer 預先載入 code、principles；reviewer 預先載入 principles、testing。reflect 另外會讀 memory，建議交給子代理跑。
 
 ## 設定
 

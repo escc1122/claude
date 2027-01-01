@@ -30,5 +30,5 @@
    - [ ] **發現問題先說明再修正**，不要直接發布。
 5. 檢查通過後，把 comment 本文寫進暫存檔，執行本 skill 目錄下的 `scripts/post_note.sh <MR 編號> <本文檔案>` 發布。`GITLAB_URL`、`GITLAB_PROJECT_ID` 沒設成環境變數時，照 Phase 1 查到的值帶在指令前。腳本失敗會印出原因；退出碼 3（拿不到 token）時請使用者手動貼上本文。腳本說已發布但看不懂回應時，不要重發。
 6. 發布後更新專案 memory 時，一併判斷這次的教訓要不要回饋到 plugin，**明講哪些記錄要更新、哪些不用及理由**，別默默判斷。
-   - 放哪裡：review 流程與 review 專屬姿態回饋到 review-mr；寫與審共用的工程原則回饋到 `alma:principles`；只有這個 repo 才懂的具體案例（實際 MR／檔案／欄位）留在專案 memory，標注它校準哪條原則。判斷方法：別的專案看得懂嗎？看得懂進 plugin，只有這個 repo 懂進 memory。
+   - 放哪裡：review 流程與 review 專屬姿態回饋到 review-mr；寫與審共用的工程原則回饋到 `alma:principles`；測試規則回饋到 `alma:testing`；只有這個 repo 才懂的具體案例（實際 MR／檔案／欄位）留在專案 memory，標注它校準哪條原則。判斷方法：別的專案看得懂嗎？看得懂進 plugin，只有這個 repo 懂進 memory。
    - 要改 plugin 時改原始 repo 再更新 plugin，別改安裝後的快取。

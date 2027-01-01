@@ -56,12 +56,17 @@ GRADE_PROMPT = """你是評分員。下面是一份「拿規範檢查 skill 檔�
 陣列順序與數量要跟上面的條目一一對應。"""
 
 
-def build_fixture(commit: str) -> Path:
-    """舊版檔案來自固定 commit，規範來自目前工作區，考的是「現在的規範」。"""
+def build_fixture(commit, fixture_dir=None) -> Path:
+    """舊版檔案來自固定 commit（或自製的 fixture_dir），規範來自目前工作區，考的是「現在的規範」。"""
+    if not commit and not fixture_dir:
+        raise ValueError("題目缺 fixture_commit 或 fixture_dir，至少要填一個")
     tmp = Path(tempfile.mkdtemp(prefix="skill-eval-"))
-    archive = subprocess.run(["git", "-C", str(REPO), "archive", commit], check=True, capture_output=True)
-    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
-        tar.extractall(tmp)
+    if fixture_dir:
+        shutil.copytree(HERE / fixture_dir, tmp, dirs_exist_ok=True)
+    else:
+        archive = subprocess.run(["git", "-C", str(REPO), "archive", commit], check=True, capture_output=True)
+        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+            tar.extractall(tmp)
     shutil.rmtree(tmp / ".claude" / "rules", ignore_errors=True)
     shutil.copytree(REPO / ".claude" / "rules", tmp / ".claude" / "rules")
     return tmp
@@ -80,7 +85,7 @@ def claude(prompt: str, cwd: Path, model: str, extra: list[str], timeout: int) -
 
 
 def run_case(case: dict, args) -> dict:
-    fixture = build_fixture(case["fixture_commit"])
+    fixture = build_fixture(case.get("fixture_commit"), case.get("fixture_dir"))
     grade_dir = Path(tempfile.mkdtemp(prefix="skill-grade-"))
     try:
         answer = claude(EXAM_PROMPT, fixture, args.model,
@@ -116,8 +121,17 @@ def main():
         sys.exit("沒有符合的題目")
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    out = HERE / "results" / f"{stamp}-{args.model}"
-    out.mkdir(parents=True)
+    (HERE / "results").mkdir(exist_ok=True)
+    # 同一秒內多個 run 不能撞名：撞到就加序號（mkdir 本身是原子的）
+    for n in range(100):
+        out = HERE / "results" / (f"{stamp}-{args.model}" + (f"-{n}" if n else ""))
+        try:
+            out.mkdir()
+            break
+        except FileExistsError:
+            continue
+    else:
+        sys.exit("結果目錄撞名太多次")
     print(f"考 {len(cases)} 題，考試模型 {args.model}，結果寫到 {out}")
 
     results = []

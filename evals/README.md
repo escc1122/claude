@@ -33,6 +33,7 @@ python3 evals/skill-authoring/run.py --model haiku   # 換考試模型
 `skill-authoring/cases/*.json`，每題一個檔：
 
 - `fixture_commit`：考卷用哪個 commit 的 skills。固定在舊版本，之後把 skill 改好了，考卷也不會跟著變。考試時會把目前工作區的 `.claude/rules/` 蓋上去，所以考的永遠是「現在的規範」。
+- `fixture_dir`：repo 歷史裡找不到合適的 commit 時，改用自製考卷，路徑相對於 `evals/skill-authoring/`（此時 `fixture_commit` 填 `null`）。兩個都填時用 `fixture_dir`，`fixture_commit` 被忽略；兩個都沒填會直接報錯。
 - `expected_behavior`：一定要講到的問題，全部講到才及格。
 - `should_not`：不能出現的錯判，出現一條就不及格。
 - `nice_to_have`：加分，不影響及不及格。

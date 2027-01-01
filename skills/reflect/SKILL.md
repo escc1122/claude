@@ -31,6 +31,7 @@ disable-model-invocation: true
    - `${CLAUDE_PLUGIN_ROOT}/skills/review-mr/` 底下的 `SKILL.md` 與各階段檔（`requirements.md`、`design.md`、`code-review.md`、`publish.md`）
    - `${CLAUDE_PLUGIN_ROOT}/skills/principles/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/skills/code/SKILL.md`
+   - `${CLAUDE_PLUGIN_ROOT}/skills/testing/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/rules/communication.md`
 4. **舊對話**：只在某條教訓的來龍去脈講不清時，才對 memory 目錄旁的 `<session-id>.jsonl` 做 targeted grep，只抽片段。舊對話可能已被自動清掉，沒有就略過。
 
@@ -72,7 +73,7 @@ disable-model-invocation: true
 改動 plugin 的原則或流程前都要過（改錯字、順措辭不算），逐項回答並講給使用者聽：
 
 1. 已被現有原則涵蓋了嗎？
-2. 放對層了嗎？寫與審共用的工程原則放 `alma:principles`；review 專屬的姿態或流程放 `alma:review-mr`，並指出是哪個 Phase；寫程式流程放 `alma:code`；維護 plugin 的規則放 plugin repo 的 `.claude/CLAUDE.md`。
+2. 放對層了嗎？寫與審共用的工程原則放 `alma:principles`；review 專屬的姿態或流程放 `alma:review-mr`，並指出是哪個 Phase；寫程式流程放 `alma:code`；測試規則放 `alma:testing`；維護 plugin 的規則放 plugin repo 的 `.claude/CLAUDE.md`。
 3. 要擋的是反射或當下會忘的毛病嗎？是的話寫成可檢查的具體絆線，別只放抽象原則。
 4. 會不會製造新的失敗模式（矯枉過正、跟別條打架）？
 5. 該進 plugin 還是專案 memory？

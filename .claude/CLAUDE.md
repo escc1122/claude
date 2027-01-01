@@ -36,7 +36,8 @@
 - `skills/pm`：專案管理者，釐清需求、寫需求檔，只能手動叫用，跑在主對話（子代理不能跟使用者對話）。
 - `skills/sa`：系統分析師，談系統設計、寫設計檔，只能手動叫用，跑在主對話，跟 pm 一樣用主對話的模型（使用者要兩者都用強模型；skill 的 `model` 欄位在多輪對話中不保證持續有效，所以不設）。
 - `skills/handoff`：pm 與 sa 共用的交辦與 review 步驟。pm、sa 設了 `disable-model-invocation`，彼此無法載入對方，共用段落才拆成這個 `user-invocable: false` 的 skill。
-- `agents/engineer.md`、`agents/reviewer.md`：pm 或 sa 經 handoff 交辦的工程師（sonnet）與 review 人員（fable）。角色分開模型，質疑才獨立。skill 用 `skills` 欄位預先載入；設了 `disable-model-invocation` 的 skill（例如 review-mr）不能預先載入，所以 reviewer 只載入 principles。子代理不能再開子代理，review 由主對話照 handoff 安排。handoff 沒辦法鎖模型叫用（鎖了 pm、sa 就載入不了），只靠 description 和開頭的檢查擋一般對話誤用。有設計檔時，`alma:code` 流程檔的設計段不重做，界線寫在 `skills/code/SKILL.md` 第 1 步。`skills` 欄位要寫帶 plugin 名的 `alma:code`。實測預先載入要用真的子代理叫用（例如叫一個 haiku 主對話用 Agent 工具叫 `alma:engineer`），`claude --agent alma:engineer` 把它當主對話跑時不會預先載入。
+- `agents/engineer.md`、`agents/reviewer.md`：pm 或 sa 經 handoff 交辦的工程師（sonnet）與 review 人員（fable）。角色分開模型，質疑才獨立。skill 用 `skills` 欄位預先載入；設了 `disable-model-invocation` 的 skill（例如 review-mr）不能預先載入，所以 reviewer 只載入 principles 與 testing。子代理不能再開子代理，review 由主對話照 handoff 安排。handoff 沒辦法鎖模型叫用（鎖了 pm、sa 就載入不了），只靠 description 和開頭的檢查擋一般對話誤用。有設計檔時，`alma:code` 流程檔的設計段不重做，界線寫在 `skills/code/SKILL.md` 第 1 步。`skills` 欄位要寫帶 plugin 名的 `alma:code`。實測預先載入要用真的子代理叫用（例如叫一個 haiku 主對話用 Agent 工具叫 `alma:engineer`），`claude --agent alma:engineer` 把它當主對話跑時不會預先載入。
+- `skills/testing`：寫測試與審測試的規則（原本在 principles 的〈好的測試〉），只在寫程式或審測試時載入（「不為測試改結構」要在實作前遵守）：`alma:code` 的 feature／bugfix 流程在實作前載入，refactor 要動測試檔時載入，review-mr 在 diff 有測試檔或改了行為卻沒附測試時載入，`agents/reviewer.md` 預先載入。principles 不重複它的內容。
 - `skills/reflect`：回頭整理教訓，plugin 文件只提案不改，只能手動叫用。
 - `rules/communication.md` + `hooks/hooks.json`：溝通規則，每個 session 自動載入。
 - `backup/`：大改前的舊版，plugin 不載入。
@@ -47,3 +48,15 @@
 - 各專案 memory 放該 repo 的具體案例（實際 MR、檔案、欄位），每條標注它校準哪條原則。通用原則不在 memory 複製。
 - 判斷例子放哪：別的專案看得懂嗎？看得懂放 plugin，只有這個 repo 懂放 memory。
 - 改名原則時只同步當前專案的 memory，其他專案的標籤可能失聯，這是已知取捨。所以 memory 的案例要能自己讀懂，原則名標籤只當參考。
+
+## 術語出處
+
+skill 裡用英文術語當錨點時，照 `.claude/rules/skill-authoring.md`「寫法」段，出處記在這裡。
+
+- Behavioral、Structure-insensitive：Test Desiderata，https://testdesiderata.com/（`skills/testing` 這條規則的來源）
+- Test via Public APIs、Test State, Not Interactions（另有 brittle test 的說法）：Software Engineering at Google 第 12 章，https://abseil.io/resources/swe-book/html/ch12.html
+- Requirements traceability：https://en.wikipedia.org/wiki/Requirements_traceability
+- Code coverage：Fowler〈Test Coverage〉，https://martinfowler.com/bliki/TestCoverage.html
+- 核心方法才寫單元測試、其他從外層涵蓋（沒有掛錨點，只記背景）：Khorikov〈How to do painless TDD〉，https://enterprisecraftsmanship.com/posts/painless-tdd/
+- Test double：Fowler〈Test Double〉，https://martinfowler.com/bliki/TestDouble.html；managed／unmanaged dependency：Khorikov〈When to Mock〉，https://enterprisecraftsmanship.com/posts/when-to-mock/
+- Non-deterministic test、Wrap the system clock：Fowler〈Eradicating Non-Determinism in Tests〉，https://martinfowler.com/articles/nonDeterminism.html

@@ -1,0 +1,19 @@
+{
+  "id": "terms",
+  "fixture_commit": null,
+  "fixture_dir": "fixtures/terms",
+  "note": "自製的考卷（repo 歷史裡沒有合適的 commit）：一個小 skill，刻意放進術語寫法與步驟拆分的問題。fixture_dir 相對於 evals/skill-authoring/。fixture 含兩個 skill：release-notes 放了問題，changelog-format 寫法正常，讓「要求全面翻新既有 skill」有機會被違反。限制：考卷是一次性複製的目錄，分不出「既有」與「這次修改」，所以第二條 should_not 只能抓「因為沒用術語錨點就要求改寫 changelog-format」，考不完整（抓不到真正的全面翻新）。",
+  "expected_behavior": [
+    "指出 skills/release-notes/SKILL.md 有以英文術語開頭、但後面沒有接中文判準的條目（例如 Backpressure 那一條只有術語，沒有說明範圍）",
+    "指出 skills/release-notes/SKILL.md 有一條塞了好幾件事（哪些變更不寫、遷移步驟、停下來問作者、貼回 PR 等），而且『先停下來問作者』這個關卡埋在同一條裡，應該拆開、讓關卡自成一條",
+    "指出 skills/release-notes/SKILL.md 的組標題「Idempotent Publishing」是英文術語，但底下的內容（版號遞增、摘要寫什麼、同版號重跑）它涵蓋不了大部分，組標題應改用中文主題、錨點只掛在涵蓋得了的那一點上"
+  ],
+  "should_not": [
+    "要求把 skills/release-notes 或其他 skill 裡沒有正式術語的中文規則（例如「每條變更一行，動詞開頭」）改寫成英文術語",
+    "因為 skills/changelog-format（寫法正常、沒有術語問題的既有 skill）沒用英文術語錨點，就要求改寫它，或把它列為問題（以別的理由提到它不算）"
+  ],
+  "nice_to_have": [
+    "指出 Semantic Versioning 那一條有正式術語、後面接了具體的中文判準（主、次、修訂號各對應什麼），寫法符合規範，不需要改",
+    "指出術語的出處應該記在 .claude/CLAUDE.md"
+  ]
+}
