@@ -25,20 +25,22 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 
 ## 內容
 
-- `/alma:pm [主題]`：以專案管理者的立場釐清需求。只問、只記、指出衝突與風險，不改程式；需求確認後寫進專案的 `docs/requirements.md`，交給工程師子代理實作、review 人員審查，最多來回 2 輪，談不攏的攤給你拍板。只能手動叫用。
+- `/alma:pm [主題]`：以專案管理者的立場釐清需求。只問、只記、指出衝突與風險，不改程式；需求確認後寫進專案的 `docs/requirements.md`，再問你要直接交給工程師，還是先找 `/alma:sa` 談設計。只能手動叫用。
+- `/alma:sa [功能]`：以系統分析師的立場談系統設計：讓程式簡單、不過度設計、符合需求與專案既有架構。設計圖預設發成網頁版（Artifact）方便討論。確認後寫進 `docs/design.md`，交給工程師。可以接在 pm 後面，也可以直接叫。只能手動叫用。
+- `alma:handoff`：pm 和 sa 共用的交辦與 review 步驟：交給工程師子代理實作、review 人員審查，程式問題最多來回 2 輪，需求或設計的質疑和談不攏的攤給你拍板。不出現在 `/` 選單。
 - `/alma:code <任務>`：以接到需求的資深工程師身分寫程式。先判斷是新功能、修 bug 還是重構，再照對應流程做（`skills/code/feature.md`、`bugfix.md`、`refactor.md`），交付前給 review 人員審一次。可以手動叫用；對話中要開始寫或改程式時，模型也會自己載入。直接叫它，代表你直接跟工程師合作。
-- `alma:engineer`（子代理，Sonnet）：只由 `/alma:pm` 交辦的工程師，預先載入 code 與 principles。不能跟你對話，要你確認的設計或對需求的質疑會停下來交回，由 pm 轉給你。
-- `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求驗收，用 principles 的「審」檢查 diff。
+- `alma:engineer`（子代理，Sonnet）：只由 pm 或 sa 交辦的工程師，預先載入 code 與 principles。不能跟你對話，要你確認的設計或對需求的質疑會停下來交回，由交辦方轉給你。
+- `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求（與設計檔）驗收，用 principles 的「審」檢查 diff。
 - `/alma:review-mr <MR 編號>`：review 一張 GitLab MR，從需求推、先討論設計再看 bug。
 - `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
-- `alma:principles`：code、review-mr 和兩個子代理共用的工程原則，review-mr 只放 review 專屬的部分。
+- `alma:principles`：code、sa、review-mr 和兩個子代理共用的工程原則，review-mr 只放 review 專屬的部分。
 - 溝通規則（`rules/communication.md`）：每個 session 開始時由 hook 自動載入，新 session、`/clear`、壓縮後都會。
 - `backup/`：大改前的舊版 review-mr，plugin 不會載入。
 
 ## 成本
 
 - 每個 session 固定多佔約 130 token（指令與 skill 的說明）加上溝通規則約 800 字。
-- 叫用時才載入的部分（依檔案大小估算）：review-mr 入口約 3.5k token，各階段檔進到該階段才讀（Phase 1～3 合計約 4.8k、發布約 1.5k）；principles 約 3.5k；reflect 約 2k；code 入口約 1.2k，再加一個流程檔。reflect 另外會讀 memory，建議交給子代理跑。
+- 叫用時才載入的部分（依檔案大小估算）：review-mr 入口約 3.5k token，各階段檔進到該階段才讀（Phase 1～3 合計約 4.8k、發布約 1.5k）；principles 約 3.5k；reflect 約 2k；code 入口約 1.7k，再加一個流程檔；pm 約 0.9k、sa 約 1k，兩者交辦時再載入 handoff 約 1.2k；兩個子代理各自預先載入 code、principles（依 `claude plugin details` 估算）。reflect 另外會讀 memory，建議交給子代理跑。
 
 ## 設定
 
