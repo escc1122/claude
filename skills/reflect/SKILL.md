@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: "回頭整理累積的教訓：讀專案 memory 裡的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議。plugin 文件只提案、不改。"
+description: "回頭整理累積的教訓：讀專案 memory 裡的教訓與 feedback（本機有 ~/.alma-feedback/ 時也讀裡面的事件紀錄），對照 plugin 文件，提出新增、合併、刪除的建議。plugin 文件只提案、不改。"
 argument-hint: "[可選：只看某個主題，例如「回應格式」]"
 disable-model-invocation: true
 ---
@@ -16,7 +16,7 @@ disable-model-invocation: true
 進到這一步時，把清單複製進回覆，做完一項勾一項。
 
 ```
-- [ ] 讀素材：memory 教訓、feedback、plugin 文件
+- [ ] 讀素材：memory 教訓、feedback、本機事件紀錄、plugin 文件
 - [ ] 把教訓歸成同一種毛病，記次數與出處
 - [ ] 對照文件分類，提案新增的附評估六問
 - [ ] 列出過時內容與重複
@@ -33,7 +33,8 @@ disable-model-invocation: true
    - `${CLAUDE_PLUGIN_ROOT}/skills/code/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/skills/testing/SKILL.md`
    - `${CLAUDE_PLUGIN_ROOT}/rules/communication.md`
-4. **舊對話**：只在某條教訓的來龍去脈講不清時，才對 memory 目錄旁的 `<session-id>.jsonl` 做 targeted grep，只抽片段。舊對話可能已被自動清掉，沒有就略過。
+4. **本機事件紀錄**：`~/.alma-feedback/` 存在就讀裡面的檔案，不讀 `done/`。這是各專案 session 依溝通規則「留事件紀錄給 alma」寫下的經過，只有事實和使用者原話，歸類與判斷在這裡做。只出現一次的事件跟 memory 的教訓一樣留著，等再出現。
+5. **舊對話**：只在某條教訓的來龍去脈講不清時，才對 memory 目錄旁的 `<session-id>.jsonl` 做 targeted grep，只抽片段。舊對話可能已被自動清掉，沒有就略過。
 
 ## 2. 歸類
 
@@ -67,6 +68,7 @@ disable-model-invocation: true
 
 - **plugin 文件：只提案，不改。** 使用者決定要改的，回到 plugin 的原始 repo 改，不要改 `${CLAUDE_PLUGIN_ROOT}` 的安裝快取。結構性的改動推上去前要做多模型對抗分析。
 - **memory 的過時指向**：列出來，使用者確認後才改。
+- **本機事件紀錄**：已經提案、或使用者決定不採的檔案，使用者確認後搬到 `~/.alma-feedback/done/`。其他的留在原處。
 
 ## 評估六問
 

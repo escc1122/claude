@@ -32,10 +32,10 @@ plugin 沒寫死版號，每次更新都會拿到最新的 commit。也可以在
 - `alma:engineer`（子代理，Sonnet）：只由 pm 或 sa 交辦的工程師，預先載入 code 與 principles。不能跟你對話，要你確認的設計或對需求的質疑會停下來交回，由交辦方轉給你。
 - `alma:reviewer`（子代理，Fable，沒有修改檔案的工具）：review 人員，做 QA 加 code review，對照需求（與設計檔）驗收，用 principles 與 testing 的「審」檢查 diff。
 - `/alma:review-mr <MR 編號>`：review 一張 GitLab MR，從需求推、先討論設計再看 bug。
-- `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback，對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
+- `/alma:reflect [主題]`：回頭整理累積的教訓。讀專案 memory 的教訓與 feedback（本機有 `~/.alma-feedback/` 時也讀裡面的事件紀錄），對照 plugin 文件，提出新增、合併、刪除的建議；plugin 文件只提案不改。建議每月或每 10 張 MR 跑一次。只能手動叫用。
 - `alma:principles`：code、sa、review-mr 和兩個子代理共用的工程原則，review-mr 只放 review 專屬的部分。
 - `alma:testing`：寫測試與審測試的規則（測什麼、單元測試與外層測試怎麼分、註解怎麼寫）。code 的新功能與修 bug 流程在實作前載入（重構動到測試檔時才載入），review-mr 在 diff 有測試檔或改了行為卻沒附測試時載入，review 人員子代理預先載入。
-- 溝通規則（`rules/communication.md`）：每個 session 開始時由 hook 自動載入，新 session、`/clear`、壓縮後都會。
+- 溝通規則（`rules/communication.md`）：每個 session 開始時由 hook 自動載入，新 session、`/clear`、壓縮後都會。電腦上已經有 `~/.alma-feedback/` 資料夾時，照著 alma 的 skill 做卻被糾正、違反溝通規則被糾正，或使用者要求留給 alma 參考，會把事件經過寫進去給 `/alma:reflect` 整理；沒有這個資料夾就不會寫，也不會建立。
 - `backup/`：大改前的舊版 review-mr，plugin 不會載入。
 
 ## 成本
